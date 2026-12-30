@@ -1,5 +1,7 @@
 name: rename-apk
-on: workflow_dispatch
+on:
+  push:
+    branches: [madar-0.45.0]
 permissions:
   contents: write
 jobs:
@@ -10,9 +12,11 @@ jobs:
         with:
           ref: madar-0.45.0
       - run: |
-          mv -f madar-045.apk mushaghilna.apk
-          git config user.name "lotfiDev"
-          git config user.email "lotfiDev@users.noreply.github.com"
-          git add -A
-          git commit -m "مدار 0.45.0"
-          git push origin HEAD:madar-0.45.0
+          if [ -f madar-045.apk ]; then
+            mv -f madar-045.apk mushaghilna.apk
+            git config user.name "lotfiDev"
+            git config user.email "lotfiDev@users.noreply.github.com"
+            git add -A
+            git commit -m "مدار 0.45.0"
+            git push origin HEAD:madar-0.45.0
+          fi
