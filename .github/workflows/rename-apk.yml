@@ -1,0 +1,18 @@
+name: rename-apk
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: madar-0.45.0
+      - run: |
+          mv -f madar-045.apk mushaghilna.apk
+          git config user.name "lotfiDev"
+          git config user.email "lotfiDev@users.noreply.github.com"
+          git add -A
+          git commit -m "مدار 0.45.0"
+          git push origin HEAD:madar-0.45.0
